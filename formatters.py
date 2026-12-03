@@ -8,7 +8,7 @@ def fix_post_links(post: ScoredPost, known_instance_domains: set[str]) -> str:
     soup = BeautifulSoup(post.content, "html.parser")
 
     for mention in soup.find_all("a", class_="mention"):
-        mention.attrs["href"] = "https://main.elk.zone/" + mention.attrs["href"]
+        mention.attrs["href"] = mention.attrs["href"]
 
     non_mention_links = soup.find_all(
         lambda tag: tag.name == "a" and "mention" not in tag.attrs.get("class", [])
@@ -17,7 +17,7 @@ def fix_post_links(post: ScoredPost, known_instance_domains: set[str]) -> str:
         if "href" in link.attrs and any(
             link.attrs["href"].find(domain) != -1 for domain in known_instance_domains
         ):
-            link.attrs["href"] = "https://main.elk.zone/" + link.attrs["href"]
+            link.attrs["href"] = link.attrs["href"]
 
     return str(soup)
 
@@ -50,7 +50,7 @@ def format_media(media: MediaAttachment, media_count: int) -> str:
 
 def format_post(post: ScoredPost, mastodon_base_url: str, known_instance_domains: set[str]) -> dict:
     account_avatar = post.account.avatar
-    account_url = "https://main.elk.zone/" + post.account.url
+    account_url = post.account.url
     display_name = replace_emojis(post.account.display_name, post.account.emojis)
     username = post.account.username
     content = replace_emojis(fix_post_links(post, known_instance_domains), post.emojis)
@@ -58,7 +58,7 @@ def format_post(post: ScoredPost, mastodon_base_url: str, known_instance_domains
         [format_media(media, len(post.media_attachments)) for media in post.media_attachments]
     )
     created_at = post.created_at.isoformat()
-    home_link = f'<a href="https://main.elk.zone/{post.get_home_url(mastodon_base_url)}" target="_blank">home</a>'
+    home_link = f'<a href="{post.get_home_url(mastodon_base_url)}" target="_blank">home</a>'
     original_link = f'<a href="{post.url}" target="_blank">original</a>'
     replies_count = post.replies_count
     reblogs_count = post.reblogs_count
