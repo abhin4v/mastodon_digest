@@ -76,7 +76,7 @@ class Config:
     timeline_posts_limit: IntDescriptor = IntDescriptor(
         default=2000, min_value=1000, max_value=4000
     )
-    timeline_hours_limit: IntDescriptor = IntDescriptor(default=24, min_value=1, max_value=24)
+    timeline_hours_limit: IntDescriptor = IntDescriptor(default=24, min_value=1, max_value=48)
     timeline_exclude_trending: TypedDescriptor = TypedDescriptor(default=False, type_=bool)
     timeline_exclude_previously_digested_posts: TypedDescriptor = TypedDescriptor(
         default=False, type_=bool

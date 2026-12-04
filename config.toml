@@ -1,6 +1,6 @@
 [timeline]
 posts_limit = 4000
-hours_limit = 24
+hours_limit = 48
 exclude_trending = true
 exclude_previously_digested_posts = true
 max_user_post_count = 3
